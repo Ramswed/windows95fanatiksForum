@@ -1,0 +1,90 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Create Topic - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <h1
+      style="
+        margin-top: 0;
+        font-family: 'W95', 'MS Sans Serif', sans-serif;
+        font-weight: bold;
+      "
+    >
+      Create New Topic
+    </h1>
+
+    {{if .Error}}
+    <div
+      id="error-notification"
+      class="w95-notification-overlay"
+      style="display: block"
+    >
+      <div class="w95-notification">
+        <div class="w95-notification-header">
+          <img
+            src="/static/icons/Fax.ico"
+            alt="Error"
+            width="18"
+            height="18"
+            style="filter: brightness(1.2)"
+          />
+          <span>Error</span>
+        </div>
+        <div class="w95-notification-body">
+          <p style="font-weight: bold; margin-bottom: 12px">{{.Error}}</p>
+          <div class="w95-notification-buttons">
+            <button
+              onclick="closeNotification()"
+              class="w95-notification-btn"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{end}}
+
+    <form action="/create-topic" method="post" class="create-topic-form">
+      <div class="form-group">
+        <label for="name">Topic Name:</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description (optional):</label>
+        <textarea id="description" name="description" rows="3"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">Create Topic</button>
+        <a href="/topics" class="cancel-btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/create-topic.css" />
+<script>
+  function closeNotification() {
+    const notification = document.getElementById("error-notification");
+    if (notification) {
+      notification.style.display = "none";
+    }
+  }
+
+  // Close notification when clicking outside
+  document.addEventListener("DOMContentLoaded", function () {
+    const notification = document.getElementById("error-notification");
+    if (notification) {
+      notification.addEventListener("click", function (e) {
+        if (e.target === notification) {
+          closeNotification();
+        }
+      });
+    }
+  });
+</script>
+{{end}}

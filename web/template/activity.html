@@ -1,0 +1,340 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Activity - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="myposts-header">
+      <img
+        src="/static/icons/Desktop.ico"
+        alt="Activity"
+        width="48"
+        height="48"
+      />
+      <div>
+        <h1 class="myposts-main-title">My Activity</h1>
+        <p class="myposts-subtitle">Complete history of your forum activity</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 5px; margin-bottom: 15px; padding: 0 15px">
+      <a
+        href="/activity?filter=all"
+        style="text-decoration: none; display: inline-block"
+      >
+        <button
+          id="tab-all"
+          class="activity-tab"
+          style="
+            padding: 8px 16px;
+            font-family: 'W95', 'MS Sans Serif', sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #000080;
+            cursor: pointer;
+          "
+        >
+          All
+        </button>
+      </a>
+      <a
+        href="/activity?filter=liked-posts"
+        style="text-decoration: none; display: inline-block"
+      >
+        <button
+          id="tab-liked-posts"
+          class="activity-tab"
+          style="
+            padding: 8px 16px;
+            font-family: 'W95', 'MS Sans Serif', sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            color: #000080;
+            cursor: pointer;
+          "
+        >
+          Liked Posts
+        </button>
+      </a>
+    </div>
+
+    <div id="liked-posts-section" style="display: none">
+      <div class="myposts-list-box">
+        <div class="section-title">Your Liked Posts</div>
+        <div id="liked-posts-content">
+          {{if .LikedPosts}}
+          <div class="myposts-list">
+            {{range .LikedPosts}}
+            <div class="mypost-card">
+              <div class="mypost-title-bar">
+                <img
+                  src="/static/icons/icon2.ico"
+                  alt="Post"
+                  width="20"
+                  height="20"
+                />
+                <h3 class="mypost-title">{{.Title}}</h3>
+                <span class="mypost-date"
+                  >{{.CreatedAt.Format "Jan 2, 2006"}}</span
+                >
+              </div>
+
+              <div class="mypost-author-box">
+                <span class="topics-label-small">Author:</span>
+                <span class="topic-tag-small">{{.Author.Username}}</span>
+              </div>
+
+              {{if .Topics}}
+              <div class="mypost-topics-box">
+                <span class="topics-label-small">Categories:</span>
+                {{range .Topics}}
+                <a href="/topic/{{.ID}}" class="topic-tag-small">{{.Name}}</a>
+                {{end}}
+              </div>
+              {{end}}
+
+              <div class="mypost-content-box">
+                <p class="mypost-content">{{.Content}}</p>
+                {{if .ImagePath}}
+                <div class="mypost-image-container">
+                  <img
+                    src="{{.ImagePath}}"
+                    alt="Post image"
+                    class="mypost-image"
+                  />
+                </div>
+                {{end}}
+              </div>
+
+              <div class="mypost-footer">
+                <div class="mypost-reactions">
+                  <div class="reaction-count-box-small">
+                    <span class="reaction-label-small">Likes:</span>
+                    <span class="reaction-value-small positive"
+                      >{{.Likes}}</span
+                    >
+                  </div>
+                  <div class="reaction-count-box-small">
+                    <span class="reaction-label-small">Dislikes:</span>
+                    <span class="reaction-value-small negative"
+                      >{{.Dislikes}}</span
+                    >
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    gap: 10px;
+                    align-items: center;
+                    flex-wrap: wrap;
+                  "
+                >
+                  {{if and .Topics (gt (len .Topics) 0)}}
+                  <a
+                    href="/topic/{{(index .Topics 0).ID}}#post-{{.ID}}"
+                    style="
+                      display: inline-block;
+                      padding: 4px 8px;
+                      background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+                      border: 2px inset #c0c0c0;
+                      text-decoration: none;
+                      color: #000080;
+                      font-family: 'W95', 'MS Sans Serif', sans-serif;
+                      font-size: 12px;
+                      font-weight: bold;
+                    "
+                    >View in Topic</a
+                  >
+                  {{end}}
+                </div>
+              </div>
+            </div>
+            {{end}}
+          </div>
+          {{else}}
+          <div class="no-posts-section">
+            <img
+              src="/static/icons/Cross.ico"
+              alt="No posts"
+              width="64"
+              height="64"
+            />
+            <p>You haven't liked any posts yet.</p>
+            <p style="margin-top: 10px; font-size: 14px; color: #666">
+              Start exploring posts and like the ones you find interesting!
+            </p>
+          </div>
+          {{end}}
+        </div>
+      </div>
+    </div>
+
+    <div id="all-activities-section">
+      <div class="myposts-list-box">
+        <div class="section-title">All Activities</div>
+        {{if .Activities}}
+        <div class="myposts-list">
+          {{range .Activities}}
+          <div class="mypost-card">
+            <div class="mypost-title-bar">
+              <img
+                src="/static/icons/icon2.ico"
+                alt="Activity"
+                width="20"
+                height="20"
+              />
+              <h3 class="mypost-title">
+                {{if eq .Type "post_created"}}Created Post{{end}} {{if eq .Type
+                "post_liked"}}Liked Post{{end}} {{if eq .Type
+                "post_disliked"}}Disliked Post{{end}} {{if eq .Type
+                "comment_created"}}Created Comment{{end}} {{if eq .Type
+                "comment_liked"}}Liked Comment{{end}} {{if eq .Type
+                "comment_disliked"}}Disliked Comment{{end}}
+              </h3>
+              <span class="mypost-date"
+                >{{.CreatedAt.Format "Jan 2, 2006 at 3:04 PM"}}</span
+              >
+            </div>
+
+            <div class="mypost-content-box">
+              {{if .Post}}
+              <p style="margin: 0 0 10px 0; font-weight: bold; color: #000080">
+                {{.PostTitle}}
+              </p>
+              {{if eq .Type "post_created"}}
+              <p class="mypost-content">{{.Post.Content}}</p>
+              {{if .Post.ImagePath}}
+              <div class="mypost-image-container">
+                <img
+                  src="{{.Post.ImagePath}}"
+                  alt="Post image"
+                  class="mypost-image"
+                />
+              </div>
+              {{end}} {{end}} {{end}} {{if .Comment}}
+              <p style="margin: 0 0 10px 0; font-weight: bold; color: #000080">
+                Post: {{.PostTitle}}
+              </p>
+              <p class="mypost-content">{{.Comment.Content}}</p>
+              {{end}}
+            </div>
+
+            <div class="mypost-footer">
+              {{if .Post}} {{if and .PostTopics (gt (len .PostTopics) 0)}}
+              <a
+                href="/topic/{{(index .PostTopics 0).ID}}#post-{{.Post.ID}}"
+                class="mypost-action-btn"
+                style="
+                  display: inline-block;
+                  padding: 4px 8px;
+                  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+                  border: 2px inset #c0c0c0;
+                  text-decoration: none;
+                  color: #000080;
+                  font-family: 'W95', 'MS Sans Serif', sans-serif;
+                  font-size: 12px;
+                  font-weight: bold;
+                "
+                >View Post</a
+              >
+              {{end}} {{end}} {{if .Comment}} {{if and .CommentTopics (gt (len
+              .CommentTopics) 0)}}
+              <a
+                href="/topic/{{(index .CommentTopics 0).ID}}#comment-{{.Comment.ID}}"
+                class="mypost-action-btn"
+                style="
+                  display: inline-block;
+                  padding: 4px 8px;
+                  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+                  border: 2px inset #c0c0c0;
+                  text-decoration: none;
+                  color: #000080;
+                  font-family: 'W95', 'MS Sans Serif', sans-serif;
+                  font-size: 12px;
+                  font-weight: bold;
+                "
+                >View Comment</a
+              >
+              {{end}} {{end}}
+            </div>
+          </div>
+          {{end}}
+        </div>
+        {{else}}
+        <div class="no-posts-section">
+          <img
+            src="/static/icons/Net cable.ico"
+            alt="No activity"
+            width="64"
+            height="64"
+          />
+          <p>You have no activity yet.</p>
+          <p style="margin-top: 10px; font-size: 14px; color: #666">
+            Start creating posts, commenting, and interacting with the forum!
+          </p>
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/my-posts.css" />
+<link rel="stylesheet" href="/static/css/image-styles.css" />
+<style>
+  .mypost-author-box {
+    padding: 8px 15px;
+    background: #f5f5f5;
+    border-bottom: 1px dotted #808080;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .activity-tab:hover {
+    background: linear-gradient(to bottom, #d0d0d0, #b0b0b0) !important;
+  }
+  .activity-tab-active {
+    background: linear-gradient(to bottom, #c0c0c0, #808080) !important;
+    border: 2px outset #c0c0c0 !important;
+  }
+</style>
+<script>
+  // Déterminer le filtre actif depuis l'URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const filter = urlParams.get("filter") || "all";
+
+  // Mettre à jour les boutons
+  const tabAll = document.getElementById("tab-all");
+  const tabLikedPosts = document.getElementById("tab-liked-posts");
+  const allSection = document.getElementById("all-activities-section");
+  const likedPostsSection = document.getElementById("liked-posts-section");
+
+  // Styles pour bouton enfoncé (actif)
+  const activeStyle = {
+    background: "linear-gradient(to bottom, #c0c0c0, #808080)",
+    border: "2px inset #c0c0c0",
+  };
+
+  // Styles pour bouton désenfoncé (inactif)
+  const inactiveStyle = {
+    background: "linear-gradient(to bottom, #e5e5e5, #c8c8c8)",
+    border: "2px outset #c0c0c0",
+  };
+
+  if (filter === "liked-posts") {
+    // Afficher la section "Liked Posts" - bouton "Liked Posts" enfoncé
+    Object.assign(tabLikedPosts.style, activeStyle);
+    Object.assign(tabAll.style, inactiveStyle);
+    if (allSection) allSection.style.display = "none";
+    if (likedPostsSection) likedPostsSection.style.display = "block";
+  } else {
+    // Afficher la section "All" (par défaut) - bouton "All" enfoncé
+    Object.assign(tabAll.style, activeStyle);
+    Object.assign(tabLikedPosts.style, inactiveStyle);
+    if (allSection) allSection.style.display = "block";
+    if (likedPostsSection) likedPostsSection.style.display = "none";
+  }
+</script>
+{{end}}

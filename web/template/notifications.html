@@ -1,0 +1,177 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Notifications - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="myposts-header">
+      <img
+        src="/static/icons/Fax.ico"
+        alt="Notifications"
+        width="48"
+        height="48"
+      />
+      <div>
+        <h1 class="myposts-main-title">Notifications</h1>
+        <p class="myposts-subtitle">Your recent activity updates</p>
+      </div>
+    </div>
+
+    {{if gt .UnreadCount 0}}
+    <div
+      style="
+        margin-bottom: 20px;
+        padding: 10px;
+        background: #fffacd;
+        border: 2px inset #c0c0c0;
+      "
+    >
+      <form
+        action="/mark-all-notifications-read"
+        method="post"
+        style="display: inline"
+      >
+        <span style="font-weight: bold"
+          >{{.UnreadCount}} unread notification(s)</span
+        >
+        <button
+          type="submit"
+          style="
+            margin-left: 10px;
+            padding: 4px 8px;
+            background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+            border: 2px inset #c0c0c0;
+            cursor: pointer;
+          "
+        >
+          Mark all as read
+        </button>
+      </form>
+    </div>
+    {{end}}
+
+    <div class="myposts-list-box">
+      <div class="section-title">All Notifications</div>
+      {{if .Notifications}}
+      <div class="myposts-list">
+        {{range .Notifications}}
+        <div
+          class="mypost-card"
+          {{if
+          not
+          .Read}}style="background: #f0f8ff;"
+          {{end}}
+        >
+          <div class="mypost-title-bar">
+            <img
+              src="/static/icons/Fax.ico"
+              alt="Notification"
+              width="20"
+              height="20"
+            />
+            <h3 class="mypost-title" style="flex: 1">{{.Message}}</h3>
+            <span class="mypost-date"
+              >{{.CreatedAt.Format "Jan 2, 2006 at 3:04 PM"}}</span
+            >
+            {{if not .Read}}
+            <span
+              style="
+                background: #ff0000;
+                color: white;
+                padding: 2px 6px;
+                border-radius: 3px;
+                font-size: 10px;
+                margin-left: 10px;
+              "
+              >NEW</span
+            >
+            {{end}}
+          </div>
+
+          <div class="mypost-content-box">
+            {{if .Actor}}
+            <p style="margin: 0; color: #666">
+              <strong>{{.Actor.Username}}</strong>
+              {{if eq .Type "post_like"}}liked your post{{end}} {{if eq .Type
+              "post_dislike"}}disliked your post{{end}} {{if eq .Type
+              "comment_like"}}liked your comment{{end}} {{if eq .Type
+              "comment_dislike"}}disliked your comment{{end}} {{if eq .Type
+              "comment"}}commented on your post{{end}}
+            </p>
+            {{end}}
+          </div>
+
+          <div class="mypost-footer">
+            {{if not .Read}}
+            <form
+              action="/mark-notification-read"
+              method="post"
+              style="display: inline"
+            >
+              <input type="hidden" name="notification_id" value="{{.ID}}" />
+              <button
+                type="submit"
+                class="mypost-delete-btn"
+                style="background: #4caf50; color: white"
+              >
+                Mark as read
+              </button>
+            </form>
+            {{end}} {{if or (eq .Type "post_like") (eq .Type "post_dislike") (eq
+            .Type "comment")}}
+            <a
+              href="/"
+              class="mypost-action-btn"
+              style="
+                display: inline-block;
+                padding: 4px 8px;
+                background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+                border: 2px inset #c0c0c0;
+                text-decoration: none;
+                color: #000080;
+                font-family: 'W95', 'MS Sans Serif', sans-serif;
+                font-size: 12px;
+                font-weight: bold;
+              "
+              >View</a
+            >
+            {{else}}
+            <a
+              href="/"
+              class="mypost-action-btn"
+              style="
+                display: inline-block;
+                padding: 4px 8px;
+                background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+                border: 2px inset #c0c0c0;
+                text-decoration: none;
+                color: #000080;
+                font-family: 'W95', 'MS Sans Serif', sans-serif;
+                font-size: 12px;
+                font-weight: bold;
+              "
+              >View</a
+            >
+            {{end}}
+          </div>
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <div class="no-posts-section">
+        <img
+          src="/static/icons/Net cable.ico"
+          alt="No notifications"
+          width="64"
+          height="64"
+        />
+        <p>You have no notifications yet.</p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/my-posts.css" />
+{{end}}

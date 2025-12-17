@@ -1,0 +1,407 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Posts - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="home-header">
+      <img src="/static/icons/icon10.ico" alt="Home" width="48" height="48" />
+      <div>
+        <h1 class="home-main-title">Latest Posts</h1>
+        <p class="home-subtitle">All recent forum activity</p>
+      </div>
+    </div>
+
+    <div class="posts">
+      {{if .Posts}} {{range .Posts}}
+      <div class="post-card">
+        <div class="post-title-bar">
+          <h2 class="post-title">{{.Title}}</h2>
+        </div>
+
+        <div class="post-author-box">
+          <div class="author-label">Posted by</div>
+          <a href="/profile/{{.Author.Username}}" class="author-link"
+            >{{.Author.Username}}</a
+          >
+          <span class="post-timestamp"
+            >{{.CreatedAt.Format "Jan 2, 2006 at 3:04 PM"}}</span
+          >
+        </div>
+
+        {{if .Topics}}
+        <div class="post-topics-box">
+          <span class="topics-label">Categories:</span>
+          {{range .Topics}}
+          <a href="/topic/{{.ID}}" class="topic-tag">{{.Name}}</a>
+          {{end}}
+        </div>
+        {{end}}
+
+        <div class="post-content-box">
+          <p class="post-content">{{.Content}}</p>
+          {{if .ImagePath}}
+          <div class="post-image-container">
+            <img src="{{.ImagePath}}" alt="Post image" class="post-image" />
+          </div>
+          {{end}}
+        </div>
+
+        <div class="post-footer">
+          <div class="post-reactions">
+            <div class="reaction-count-box">
+              <span class="reaction-label">Likes:</span>
+              <span class="reaction-value positive">{{.Likes}}</span>
+            </div>
+            <div class="reaction-count-box">
+              <span class="reaction-label">Dislikes:</span>
+              <span class="reaction-value negative">{{.Dislikes}}</span>
+            </div>
+            <div class="reaction-count-box">
+              <span class="reaction-label">Comments:</span>
+              <span class="reaction-value">{{len .Comments}}</span>
+            </div>
+          </div>
+
+          <div class="post-actions">
+            {{if $.User}}
+            <form action="/like-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button type="submit" class="action-btn-like">Like</button>
+            </form>
+            <form action="/dislike-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button type="submit" class="action-btn-dislike">Dislike</button>
+            </form>
+
+            {{if eq .Author.Username $.User.Username}}
+            <form action="/delete-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button
+                type="submit"
+                class="action-btn-delete"
+                onclick="return confirm('Are you sure you want to delete this post?')"
+              >
+                Delete
+              </button>
+            </form>
+            {{end}} {{if and $.User (or (eq $.User.Role "moderator") (eq
+            $.User.Role "admin")) (ne .Author.Username $.User.Username)}}
+            <form action="/delete-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button
+                type="submit"
+                class="action-btn-delete"
+                onclick="return confirm('Are you sure you want to delete this post as moderator?')"
+                title="Delete as Moderator/Admin"
+              >
+                Delete
+              </button>
+            </form>
+            <button
+              type="button"
+              onclick="showReportModal('post', '{{.ID}}')"
+              class="action-btn-like"
+              style="background: #ff9800"
+            >
+              Report
+            </button>
+            {{end}} {{else}}
+            <p class="login-prompt">Please log in to interact with posts</p>
+            {{end}}
+          </div>
+        </div>
+
+        <div class="comment-form-box">
+          {{if $.User}}
+          <form
+            action="/create-comment"
+            method="post"
+            class="comment-form"
+            data-current-username="{{$.User.Username}}"
+          >
+            <input type="hidden" name="post_id" value="{{.ID}}" />
+            <input
+              type="text"
+              name="content"
+              placeholder="Add a comment..."
+              class="comment-input"
+              maxlength="5000"
+              required
+            />
+            <button type="submit" class="action-btn-comment">Comment</button>
+          </form>
+          {{end}}
+        </div>
+
+        {{if .Comments}}
+        <div class="comments-section">
+          <div class="comments-header">
+            <img
+              src="/static/icons/Dialog.ico"
+              alt="Comments"
+              width="20"
+              height="20"
+            />
+            <h4>Comments ({{len .Comments}})</h4>
+          </div>
+          {{range .Comments}}
+          <div class="comment-card">
+            <div class="comment-header-box">
+              <div class="comment-author">
+                <span class="comment-author-label">By:</span>
+                <a
+                  href="/profile/{{.Author.Username}}"
+                  class="comment-author-link"
+                  >{{.Author.Username}}</a
+                >
+              </div>
+              <span class="comment-date"
+                >{{.CreatedAt.Format "Jan 2, 2006 at 3:04 PM"}}</span
+              >
+            </div>
+            <div class="comment-content-large">{{.Content}}</div>
+            <div class="comment-actions-box">
+              {{if $.User}}
+              <form
+                action="/like-comment"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="comment_id" value="{{.ID}}" />
+                <button type="submit" class="action-btn-small like-btn-small">
+                  Like : {{.Likes}}
+                </button>
+              </form>
+              <form
+                action="/dislike-comment"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="comment_id" value="{{.ID}}" />
+                <button
+                  type="submit"
+                  class="action-btn-small dislike-btn-small"
+                >
+                  Dislike : {{.Dislikes}}
+                </button>
+              </form>
+              {{if eq .Author.Username $.User.Username}}
+              <a
+                href="/edit-comment?id={{.ID}}"
+                class="action-btn-small"
+                style="text-decoration: none; display: inline-block"
+                >Edit</a
+              >
+              <form
+                action="/delete-comment"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="comment_id" value="{{.ID}}" />
+                <button
+                  type="submit"
+                  class="action-btn-small delete-btn-small"
+                  onclick="return confirm('Are you sure you want to delete this comment?')"
+                >
+                  Delete
+                </button>
+              </form>
+              {{end}} {{if and $.User (or (eq $.User.Role "moderator") (eq
+              $.User.Role "admin")) (ne .Author.Username $.User.Username)}}
+              <form
+                action="/delete-comment"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="comment_id" value="{{.ID}}" />
+                <button
+                  type="submit"
+                  class="action-btn-small delete-btn-small"
+                  onclick="return confirm('Are you sure you want to delete this comment as moderator?')"
+                  title="Delete as Moderator/Admin"
+                >
+                  Delete
+                </button>
+              </form>
+              <button
+                type="button"
+                onclick="showReportModal('comment', '{{.ID}}')"
+                class="action-btn-small"
+                style="background: #ff9800"
+              >
+                Report
+              </button>
+              {{end}} {{else}}
+              <div class="post-reactions" style="margin: 0; padding: 0;">
+                <div class="reaction-count-box">
+                  <span class="reaction-label">Likes:</span>
+                  <span class="reaction-value positive">{{.Likes}}</span>
+                </div>
+                <div class="reaction-count-box">
+                  <span class="reaction-label">Dislikes:</span>
+                  <span class="reaction-value negative">{{.Dislikes}}</span>
+                </div>
+              </div>
+              {{end}}
+            </div>
+          </div>
+          {{end}}
+        </div>
+        {{end}}
+      </div>
+      {{end}} {{else}}
+      <div class="no-posts">
+        <img
+          src="/static/icons/Net cable.ico"
+          alt="No posts"
+          width="64"
+          height="64"
+        />
+        <p>No posts found</p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/home.css" />
+<link rel="stylesheet" href="/static/css/image-styles.css" />
+
+<div
+  id="reportModal"
+  style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  "
+>
+  <div
+    style="
+      background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+      border: 2px inset #c0c0c0;
+      padding: 20px;
+      max-width: 500px;
+      width: 90%;
+      font-family: 'W95', 'MS Sans Serif', sans-serif;
+    "
+  >
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      "
+    >
+      <h2 style="margin: 0; font-size: 16px; font-weight: bold">
+        Report Content
+      </h2>
+      <button
+        onclick="closeReportModal()"
+        style="
+          background: #c0c0c0;
+          border: 2px outset #c0c0c0;
+          padding: 4px 12px;
+          cursor: pointer;
+          font-weight: bold;
+        "
+      >
+        X
+      </button>
+    </div>
+    <form id="reportForm" action="/create-report" method="post">
+      <input type="hidden" id="reportEntityType" name="entity_type" />
+      <input type="hidden" id="reportEntityID" name="entity_id" />
+      <div style="margin-bottom: 15px">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold"
+          >Reason:</label
+        >
+        <select
+          id="reportReason"
+          name="reason"
+          required
+          style="
+            width: 100%;
+            padding: 8px;
+            border: 2px inset #c0c0c0;
+            font-family: 'W95', 'MS Sans Serif', sans-serif;
+          "
+        >
+          <option value="">Select a reason</option>
+          <option value="irrelevant">Irrelevant</option>
+          <option value="obscene">Obscene</option>
+          <option value="illegal">Illegal</option>
+          <option value="insulting">Insulting</option>
+        </select>
+      </div>
+      <div style="margin-bottom: 15px">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold"
+          >Description (optional):</label
+        >
+        <textarea
+          id="reportDescription"
+          name="description"
+          rows="4"
+          style="
+            width: 100%;
+            padding: 8px;
+            border: 2px inset #c0c0c0;
+            font-family: 'W95', 'MS Sans Serif', sans-serif;
+            resize: vertical;
+          "
+        ></textarea>
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end">
+        <button
+          type="button"
+          onclick="closeReportModal()"
+          style="
+            padding: 8px 16px;
+            background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+            border: 2px outset #c0c0c0;
+            cursor: pointer;
+            font-weight: bold;
+          "
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          style="
+            padding: 8px 16px;
+            background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+            border: 2px outset #c0c0c0;
+            cursor: pointer;
+            font-weight: bold;
+            color: #ff0000;
+          "
+        >
+          Submit Report
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function showReportModal(entityType, entityID) {
+    document.getElementById("reportEntityType").value = entityType;
+    document.getElementById("reportEntityID").value = entityID;
+    document.getElementById("reportModal").style.display = "flex";
+  }
+
+  function closeReportModal() {
+    document.getElementById("reportModal").style.display = "none";
+    document.getElementById("reportForm").reset();
+  }
+</script>
+{{end}}

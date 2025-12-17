@@ -1,0 +1,462 @@
+.home-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 30px;
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+}
+
+.home-main-title {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 32px;
+  color: #000000;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+  margin-bottom: 4px;
+}
+
+.home-subtitle {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  color: #404040;
+  font-weight: normal;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.post-card {
+  background: #ffffff;
+  border: 2px outset #c0c0c0;
+  box-shadow: 2px 2px 0 #404040, -2px -2px 0 #ffffff;
+  transition: all 0.1s ease;
+}
+
+.post-card:hover {
+  box-shadow: 3px 3px 0 #404040, -3px -3px 0 #ffffff;
+}
+
+.post-title-bar {
+  background: linear-gradient(to right, #000080, #0000ff);
+  color: white;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px outset #c0c0c0;
+}
+
+.post-title {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 18px;
+  flex: 1;
+  word-wrap: break-word;
+}
+
+.post-author-box {
+  padding: 15px;
+  background: linear-gradient(to bottom, #f0f0f0, #e8e8e8);
+  border-bottom: 1px dotted #808080;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.author-label {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  color: #808080;
+  font-weight: bold;
+}
+
+.author-link {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000080;
+  text-decoration: none;
+}
+
+.author-link:hover {
+  text-decoration: underline;
+}
+
+.post-timestamp {
+  margin-left: auto;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  color: #808080;
+}
+
+.post-topics-box {
+  padding: 12px 15px;
+  background: #ffffff;
+  border-bottom: 1px dotted #808080;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.topics-label {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  color: #808080;
+  font-weight: bold;
+}
+
+.topic-tag {
+  display: inline-block;
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+  padding: 4px 10px;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  color: #000080;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.topic-tag:hover {
+  background: linear-gradient(to bottom, #f0f0f0, #dddddd);
+}
+
+.post-content-box {
+  padding: 20px 15px;
+  background: #ffffff;
+  border-bottom: 2px groove #c0c0c0;
+}
+
+.post-content {
+  margin: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #000000;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.post-footer {
+  padding: 15px;
+  background: linear-gradient(to bottom, #f0f0f0, #e8e8e8);
+  border-top: 2px groove #c0c0c0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.post-reactions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.reaction-count-box {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+  padding: 6px 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.reaction-label {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 11px;
+  color: #404040;
+  font-weight: bold;
+}
+
+.reaction-value {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  color: #000080;
+}
+
+.reaction-value.positive {
+  color: #006600;
+}
+
+.reaction-value.negative {
+  color: #cc0000;
+}
+
+.post-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.action-btn-like,
+.action-btn-dislike,
+.action-btn-delete {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px outset #c0c0c0;
+  box-shadow: 2px 2px 0 #404040, -2px -2px 0 #ffffff;
+  padding: 8px 14px;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: url("/static/cursors/pointer.cur"), auto;
+  transition: all 0.1s ease;
+}
+
+.action-btn-like {
+  color: #006600;
+}
+
+.action-btn-dislike {
+  color: #cc0000;
+}
+
+.action-btn-delete {
+  color: #cc0000;
+  background: linear-gradient(to bottom, #ffcccc, #ff9999);
+}
+
+.action-btn-like:hover,
+.action-btn-dislike:hover,
+.action-btn-delete:hover {
+  background: linear-gradient(to bottom, #eeeeee, #d4d4d4);
+}
+
+.action-btn-like:active,
+.action-btn-dislike:active,
+.action-btn-delete:active {
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+}
+
+.login-prompt {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-style: italic;
+  color: #808080;
+  font-size: 13px;
+  margin: 0;
+}
+
+.comment-form-box {
+  padding: 15px;
+  background: linear-gradient(to bottom, #f5f5f5, #e8e8e8);
+  border-top: 1px dotted #808080;
+}
+
+.comment-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.comment-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 13px;
+  background: #ffffff;
+  color: #000000;
+}
+
+.comment-input:focus {
+  outline: none;
+  background: #ffffff;
+}
+
+.action-btn-comment {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px outset #c0c0c0;
+  box-shadow: 2px 2px 0 #404040, -2px -2px 0 #ffffff;
+  padding: 8px 16px;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: url("/static/cursors/pointer.cur"), auto;
+  color: #000080;
+  transition: all 0.1s ease;
+}
+
+.action-btn-comment:hover {
+  background: linear-gradient(to bottom, #eeeeee, #d4d4d4);
+}
+
+.action-btn-comment:active {
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+}
+
+.comments-section {
+  padding: 20px 15px;
+  background: linear-gradient(to bottom, #f0f0f0, #e8e8e8);
+  border-top: 2px outset #c0c0c0;
+}
+
+.comments-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px groove #c0c0c0;
+}
+
+.comments-header h4 {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  color: #000080;
+}
+
+.comment-card {
+  background: #ffffff;
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.comment-card:last-child {
+  margin-bottom: 0;
+}
+
+.comment-header-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dotted #808080;
+}
+
+.comment-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.comment-author-label {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 11px;
+  color: #808080;
+  font-weight: bold;
+}
+
+.comment-author-link {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: #000080;
+  text-decoration: none;
+}
+
+.comment-author-link:hover {
+  text-decoration: underline;
+}
+
+.comment-date {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 11px;
+  color: #808080;
+}
+
+.comment-content-large {
+  margin: 10px 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #000000;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.comment-actions-box {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dotted #808080;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.action-btn-small {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px outset #c0c0c0;
+  box-shadow: 2px 2px 0 #404040, -2px -2px 0 #ffffff;
+  padding: 6px 12px;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: url("/static/cursors/pointer.cur"), auto;
+  transition: all 0.1s ease;
+}
+
+.like-btn-small {
+  color: #006600;
+}
+
+.dislike-btn-small {
+  color: #cc0000;
+}
+
+.delete-btn-small {
+  color: #cc0000;
+  background: linear-gradient(to bottom, #ffcccc, #ff9999);
+}
+
+.action-btn-small:hover {
+  background: linear-gradient(to bottom, #eeeeee, #d4d4d4);
+}
+
+.action-btn-small:active {
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+}
+
+.comment-stats-large {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 13px;
+  color: #808080;
+}
+
+.no-posts {
+  text-align: center;
+  padding: 60px 20px;
+  background: #ffffff;
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+}
+
+.no-posts img {
+  margin-bottom: 20px;
+}
+
+.no-posts p {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 16px;
+  color: #808080;
+  margin: 0;
+}

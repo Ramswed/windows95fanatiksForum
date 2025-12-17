@@ -1,0 +1,71 @@
+.error-message {
+  background: #ffcccc;
+  border: 1px solid #ff0000;
+  padding: 10px;
+  margin-bottom: 15px;
+  color: #cc0000;
+  font-size: 11px;
+}
+
+.create-topic-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 5px;
+  border: 1px solid #808080;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 11px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.submit-btn {
+  background: linear-gradient(to bottom, #c0c0c0, #808080);
+  border: 2px solid #ffffff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+  padding: 6px 12px;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 11px;
+  cursor: url("/static/cursors/pointer.cur"), auto;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(to bottom, #d0d0d0, #909090);
+}
+
+.cancel-btn {
+  background: linear-gradient(to bottom, #c0c0c0, #808080);
+  border: 2px solid #ffffff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+  padding: 6px 12px;
+  text-decoration: none;
+  color: #000000;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 11px;
+  cursor: url("/static/cursors/pointer.cur"), auto;
+}
+
+.cancel-btn:hover {
+  background: linear-gradient(to bottom, #d0d0d0, #909090);
+}

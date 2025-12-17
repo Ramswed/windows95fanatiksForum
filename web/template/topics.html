@@ -1,0 +1,83 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Topics - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="topics-header">
+      <div class="topics-title-section">
+        <img
+          src="/static/icons/icon5.ico"
+          alt="Topics"
+          width="48"
+          height="48"
+        />
+        <div>
+          <h1 class="topics-main-title">Forum Topics</h1>
+          <p class="topics-subtitle">Browse all available categories</p>
+        </div>
+      </div>
+      {{if $.User}}
+      <a href="/create-topic" class="create-topic-btn">
+        <img src="/static/icons/icon1.ico" alt="Add" width="24" height="24" />
+        <span>Create Topic</span>
+      </a>
+      {{end}}
+    </div>
+
+    <div class="topics-grid">
+      {{if .Topics}} {{range .Topics}}
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="topic-icon-wrapper">
+            <img
+              src="{{getTopicIcon .Name}}"
+              alt="{{.Name}}"
+              width="40"
+              height="40"
+            />
+          </div>
+          <div class="topic-name-wrapper">
+            <h2 class="topic-name"><a href="/topic/{{.ID}}">{{.Name}}</a></h2>
+          </div>
+        </div>
+
+        {{if .Description}}
+        <p class="topic-description-large">{{.Description}}</p>
+        {{else}}
+        <p
+          class="topic-description-large"
+          style="font-style: italic; color: #808080"
+        >
+          No description available
+        </p>
+        {{end}}
+
+        <div class="topic-footer">
+          <div class="topic-count-badge">
+            <span class="count-number">{{.PostCount}}</span>
+            <span class="count-label">post{{if ne .PostCount 1}}s{{end}}</span>
+          </div>
+          <div class="topic-date">
+            Created: {{.CreatedAt.Format "Jan 2, 2006"}}
+          </div>
+        </div>
+      </div>
+      {{end}} {{else}}
+      <div class="no-topics">
+        <img
+          src="/static/icons/Net cable.ico"
+          alt="No topics"
+          width="64"
+          height="64"
+        />
+        <p>No topics found</p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/topics.css" />
+{{end}}

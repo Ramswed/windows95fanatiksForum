@@ -1,0 +1,528 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>{{.Topic.Name}} - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="topic-header-box">
+      <div class="topic-header-content">
+        <div class="topic-icon-large">
+          <img
+            src="{{getTopicIcon .Topic.Name}}"
+            alt="{{.Topic.Name}}"
+            width="48"
+            height="48"
+          />
+        </div>
+        <div class="topic-title-section">
+          <h1 class="topic-main-title">{{.Topic.Name}}</h1>
+          {{if .Topic.Description}}
+          <p class="topic-description-large">{{.Topic.Description}}</p>
+          {{end}}
+          <div class="topic-meta-box">
+            <div class="topic-meta-item">
+              <span class="meta-label">Posts:</span>
+              <span class="meta-value">{{.Topic.PostCount}}</span>
+            </div>
+            <div class="topic-meta-item">
+              <span class="meta-label">Created:</span>
+              <span class="meta-value"
+                >{{.Topic.CreatedAt.Format "January 2, 2006"}}</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{if $.User}}
+    <div class="create-post-section-box">
+      <div class="section-title">Create New Post in {{.Topic.Name}}</div>
+      <form
+        action="/create-post-in-topic"
+        method="post"
+        enctype="multipart/form-data"
+        class="create-post-form"
+      >
+        <input type="hidden" name="topic_id" value="{{.Topic.ID}}" />
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="title" class="form-label">Post Title</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              class="form-input"
+              maxlength="200"
+              required
+            />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="content" class="form-label">Post Content</label>
+            <textarea
+              id="content"
+              name="content"
+              rows="6"
+              class="form-textarea"
+              maxlength="10000"
+              required
+            ></textarea>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="image" class="form-label">Post Image (optional)</label>
+            <div class="file-input-wrapper">
+              <input
+                type="file"
+                id="image"
+                name="image"
+                accept="image/jpeg,image/jpg,image/png,image/gif"
+                class="form-file-input-hidden"
+                onchange="updateFileName(this)"
+              />
+              <button
+                type="button"
+                class="w95-file-button"
+                onclick="document.getElementById('image').click()"
+              >
+                Choisir un fichier
+              </button>
+              <span class="file-name-display" id="file-name-display"
+                >Aucun fichier choisi</span
+              >
+            </div>
+            <div class="file-info">
+              Maximum file size: 20MB. Supported formats: JPEG, PNG, GIF
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="submit-btn-large">
+            <img
+              src="/static/icons/icon1.ico"
+              alt="Create"
+              width="20"
+              height="20"
+            />
+            <span>Create Post</span>
+          </button>
+        </div>
+      </form>
+    </div>
+    {{end}}
+
+    <div class="posts-container">
+      {{if .Posts}} {{range .Posts}}
+      <div class="post-card" id="post-{{.ID}}">
+        <div class="post-title-bar">
+          <h2 class="post-title">{{.Title}}</h2>
+        </div>
+
+        <div class="post-author-box">
+          <div class="author-label">Posted by</div>
+          <a href="/profile/{{.Author.Username}}" class="author-link"
+            >{{.Author.Username}}</a
+          >
+          <span class="post-timestamp"
+            >{{.CreatedAt.Format "Jan 2, 2006 at 3:04 PM"}}</span
+          >
+        </div>
+
+        <div class="post-content-box">
+          <p class="post-content">{{.Content}}</p>
+          {{if .ImagePath}}
+          <div class="post-image-container">
+            <img src="{{.ImagePath}}" alt="Post image" class="post-image" />
+          </div>
+          {{end}}
+        </div>
+
+        <div class="post-footer">
+          <div class="post-reactions">
+            <div class="reaction-count-box">
+              <span class="reaction-label">Likes:</span>
+              <span class="reaction-value positive">{{.Likes}}</span>
+            </div>
+            <div class="reaction-count-box">
+              <span class="reaction-label">Dislikes:</span>
+              <span class="reaction-value negative">{{.Dislikes}}</span>
+            </div>
+            <div class="reaction-count-box">
+              <span class="reaction-label">Comments:</span>
+              <span class="reaction-value">{{len .Comments}}</span>
+            </div>
+          </div>
+
+          <div class="post-actions">
+            {{if $.User}}
+            <form action="/like-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button type="submit" class="action-btn-like">Like</button>
+            </form>
+            <form action="/dislike-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button type="submit" class="action-btn-dislike">Dislike</button>
+            </form>
+
+            {{if eq .Author.Username $.User.Username}}
+            <a
+              href="/edit-post?id={{.ID}}"
+              class="action-btn-like"
+              style="text-decoration: none; display: inline-block"
+              >Edit</a
+            >
+            <form action="/delete-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button
+                type="submit"
+                class="action-btn-delete"
+                onclick="return confirm('Are you sure you want to delete this post?')"
+              >
+                Delete
+              </button>
+            </form>
+            {{end}} {{if and $.User (or (eq $.User.Role "moderator") (eq
+            $.User.Role "admin")) (ne .Author.Username $.User.Username)}}
+            <form action="/delete-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button
+                type="submit"
+                class="action-btn-delete"
+                onclick="return confirm('Are you sure you want to delete this post as moderator?')"
+                title="Delete as Moderator/Admin"
+              >
+                Delete
+              </button>
+            </form>
+            <button
+              type="button"
+              onclick="showReportModal('post', '{{.ID}}')"
+              class="action-btn-like"
+              style="background: #ff9800"
+            >
+              Report
+            </button>
+            {{end}} {{else}}
+            <p class="login-prompt">Please log in to interact with posts</p>
+            {{end}}
+          </div>
+        </div>
+
+        <div class="comment-form-box">
+          {{if $.User}}
+          <form
+            action="/create-comment"
+            method="post"
+            class="comment-form"
+            data-current-username="{{$.User.Username}}"
+          >
+            <input type="hidden" name="post_id" value="{{.ID}}" />
+            <input
+              type="text"
+              name="content"
+              placeholder="Add a comment..."
+              class="comment-input"
+              maxlength="5000"
+              required
+            />
+            <button type="submit" class="action-btn-comment">Comment</button>
+          </form>
+          {{end}}
+        </div>
+
+        {{if .Comments}}
+        <div class="comments-section">
+          <div class="comments-header">
+            <img
+              src="/static/icons/Dialog.ico"
+              alt="Comments"
+              width="20"
+              height="20"
+            />
+            <h4>Comments ({{len .Comments}})</h4>
+          </div>
+          {{range .Comments}}
+          <div class="comment-card" id="comment-{{.ID}}">
+            <div class="comment-header-box">
+              <div class="comment-author">
+                <span class="comment-author-label">By:</span>
+                <a
+                  href="/profile/{{.Author.Username}}"
+                  class="comment-author-link"
+                  >{{.Author.Username}}</a
+                >
+              </div>
+              <span class="comment-date"
+                >{{.CreatedAt.Format "Jan 2, 2006 at 3:04 PM"}}</span
+              >
+            </div>
+            <div class="comment-content-large">{{.Content}}</div>
+            <div class="comment-actions-box">
+              {{if $.User}}
+              <form
+                action="/like-comment"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="comment_id" value="{{.ID}}" />
+                <button type="submit" class="action-btn-small like-btn-small">
+                  Like : {{.Likes}}
+                </button>
+              </form>
+              <form
+                action="/dislike-comment"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="comment_id" value="{{.ID}}" />
+                <button
+                  type="submit"
+                  class="action-btn-small dislike-btn-small"
+                >
+                  Dislike : {{.Dislikes}}
+                </button>
+              </form>
+              {{if eq .Author.Username $.User.Username}}
+              <a
+                href="/edit-comment?id={{.ID}}"
+                class="action-btn-small"
+                style="text-decoration: none; display: inline-block"
+                >Edit</a
+              >
+              <form
+                action="/delete-comment"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="comment_id" value="{{.ID}}" />
+                <button
+                  type="submit"
+                  class="action-btn-small delete-btn-small"
+                  onclick="return confirm('Are you sure you want to delete this comment?')"
+                >
+                  Delete
+                </button>
+              </form>
+              {{end}} {{if and $.User (or (eq $.User.Role "moderator") (eq
+              $.User.Role "admin")) (ne .Author.Username $.User.Username)}}
+              <form
+                action="/delete-comment"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="comment_id" value="{{.ID}}" />
+                <button
+                  type="submit"
+                  class="action-btn-small delete-btn-small"
+                  onclick="return confirm('Are you sure you want to delete this comment as moderator?')"
+                  title="Delete as Moderator/Admin"
+                >
+                  Delete
+                </button>
+              </form>
+              <button
+                type="button"
+                onclick="showReportModal('comment', '{{.ID}}')"
+                class="action-btn-small"
+                style="background: #ff9800"
+              >
+                Report
+              </button>
+              {{end}} {{else}}
+              <span class="comment-stats-large"
+                >Like : {{.Likes}} Dislike : {{.Dislikes}}</span
+              >
+              {{end}}
+            </div>
+          </div>
+          {{end}}
+        </div>
+        {{end}}
+      </div>
+      {{end}} {{else}}
+      <div class="no-posts">
+        <img
+          src="/static/icons/Net cable.ico"
+          alt="No posts"
+          width="64"
+          height="64"
+        />
+        <p>No posts in this topic yet.</p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/topic-detail.css" />
+<link rel="stylesheet" href="/static/css/image-styles.css" />
+
+<div
+  id="reportModal"
+  style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  "
+>
+  <div
+    style="
+      background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+      border: 2px inset #c0c0c0;
+      padding: 20px;
+      max-width: 500px;
+      width: 90%;
+      font-family: 'W95', 'MS Sans Serif', sans-serif;
+    "
+  >
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      "
+    >
+      <h2 style="margin: 0; font-size: 16px; font-weight: bold">
+        Report Content
+      </h2>
+      <button
+        onclick="closeReportModal()"
+        style="
+          background: #c0c0c0;
+          border: 2px outset #c0c0c0;
+          padding: 4px 12px;
+          cursor: pointer;
+          font-weight: bold;
+        "
+      >
+        X
+      </button>
+    </div>
+    <form id="reportForm" action="/create-report" method="post">
+      <input type="hidden" id="reportEntityType" name="entity_type" />
+      <input type="hidden" id="reportEntityID" name="entity_id" />
+      <div style="margin-bottom: 15px">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold"
+          >Reason:</label
+        >
+        <select
+          id="reportReason"
+          name="reason"
+          required
+          style="
+            width: 100%;
+            padding: 8px;
+            border: 2px inset #c0c0c0;
+            font-family: 'W95', 'MS Sans Serif', sans-serif;
+          "
+        >
+          <option value="">Select a reason</option>
+          <option value="irrelevant">Irrelevant</option>
+          <option value="obscene">Obscene</option>
+          <option value="illegal">Illegal</option>
+          <option value="insulting">Insulting</option>
+        </select>
+      </div>
+      <div style="margin-bottom: 15px">
+        <label style="display: block; margin-bottom: 5px; font-weight: bold"
+          >Description (optional):</label
+        >
+        <textarea
+          id="reportDescription"
+          name="description"
+          rows="4"
+          style="
+            width: 100%;
+            padding: 8px;
+            border: 2px inset #c0c0c0;
+            font-family: 'W95', 'MS Sans Serif', sans-serif;
+            resize: vertical;
+          "
+        ></textarea>
+      </div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end">
+        <button
+          type="button"
+          onclick="closeReportModal()"
+          style="
+            padding: 8px 16px;
+            background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+            border: 2px outset #c0c0c0;
+            cursor: pointer;
+            font-weight: bold;
+          "
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          style="
+            padding: 8px 16px;
+            background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+            border: 2px outset #c0c0c0;
+            cursor: pointer;
+            font-weight: bold;
+            color: #ff0000;
+          "
+        >
+          Submit Report
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function showReportModal(entityType, entityID) {
+    document.getElementById("reportEntityType").value = entityType;
+    document.getElementById("reportEntityID").value = entityID;
+    document.getElementById("reportModal").style.display = "flex";
+  }
+
+  function closeReportModal() {
+    document.getElementById("reportModal").style.display = "none";
+    document.getElementById("reportForm").reset();
+  }
+
+  function updateFileName(input) {
+    const fileNameDisplay = document.getElementById("file-name-display");
+    if (input.files && input.files.length > 0) {
+      fileNameDisplay.textContent = input.files[0].name;
+    } else {
+      fileNameDisplay.textContent = "Aucun fichier choisi";
+    }
+  }
+
+  // Scroll to anchor on page load if hash is present
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.location.hash) {
+      const targetId = window.location.hash.substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        setTimeout(function () {
+          targetElement.scrollIntoView({ behavior: "smooth", block: "center" });
+          // Highlight the element briefly
+          targetElement.style.transition = "background-color 0.3s";
+          const originalBg = targetElement.style.backgroundColor;
+          targetElement.style.backgroundColor = "#ffffcc";
+          setTimeout(function () {
+            targetElement.style.backgroundColor = originalBg;
+          }, 2000);
+        }, 100);
+      }
+    }
+  });
+</script>
+{{end}}

@@ -1,0 +1,211 @@
+.topics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+}
+
+.topics-title-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.topics-main-title {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 32px;
+  color: #000000;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+  margin-bottom: 4px;
+}
+
+.topics-subtitle {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  color: #404040;
+  font-weight: normal;
+}
+
+.create-topic-btn {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px outset #c0c0c0;
+  box-shadow: 2px 2px 0 #404040, -2px -2px 0 #ffffff;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #000000;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: url("/static/cursors/pointer.cur"), auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.1s ease;
+  white-space: nowrap;
+}
+
+.create-topic-btn img {
+  flex-shrink: 0;
+}
+
+.create-topic-btn:hover {
+  background: linear-gradient(to bottom, #eeeeee, #d4d4d4);
+}
+
+.create-topic-btn:active {
+  background: linear-gradient(to bottom, #c8c8c8, #a8a8a8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+}
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.topic-card {
+  background: #ffffff;
+  border: 2px outset #c0c0c0;
+  box-shadow: 2px 2px 0 #404040, -2px -2px 0 #ffffff;
+  padding: 20px;
+  transition-duration: 0.1s;
+  transition-property: background, box-shadow;
+  transition-timing-function: ease-in-out;
+}
+
+.topic-card:hover {
+  background: linear-gradient(to bottom, #f5f5f5, #e8e8e8);
+  box-shadow: 3px 3px 0 #404040, -3px -3px 0 #ffffff;
+}
+
+.topic-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 2px groove #c0c0c0;
+}
+
+.topic-icon-wrapper {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #d4d4d4, #a8a8a8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+}
+
+.topic-icon-wrapper img {
+  width: 40px;
+  height: 40px;
+}
+
+.topic-name-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.topic-name {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.topic-name a {
+  color: #000080;
+  text-decoration: none;
+  word-wrap: break-word;
+}
+
+.topic-name a:hover {
+  text-decoration: underline;
+}
+
+.topic-name a:visited {
+  color: #000080;
+}
+
+.topic-description-large {
+  margin: 0 0 15px 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  color: #000000;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.topic-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px dotted #808080;
+}
+
+.topic-count-badge {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+  padding: 6px 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.count-number {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  color: #000080;
+}
+
+.count-label {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 11px;
+  color: #404040;
+  text-transform: lowercase;
+}
+
+.topic-date {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  color: #808080;
+}
+
+.no-topics {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background: #ffffff;
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+}
+
+.no-topics img {
+  margin-bottom: 20px;
+}
+
+.no-topics p {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 16px;
+  color: #808080;
+  margin: 0;
+}

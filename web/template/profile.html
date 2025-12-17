@@ -1,0 +1,106 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>My profile - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <img src="/static/icons/icon6.ico" alt="User" width="64" height="64" />
+      </div>
+      <div class="profile-title-section">
+        <h1 class="profile-username">{{.User.Username}}</h1>
+        <p class="profile-subtitle">Forum Member</p>
+      </div>
+    </div>
+
+    <div class="profile-section-box">
+      <div class="section-title">Personal Information</div>
+      <div class="profile-info">
+        <div class="profile-field-large">
+          <div class="field-label">Username</div>
+          <div class="field-value">{{.User.Username}}</div>
+        </div>
+
+        {{if .IsOwnProfile}}
+        <div class="profile-field-large">
+          <div class="field-label">Email Address</div>
+          <div class="field-value">{{.User.Email}}</div>
+        </div>
+        {{end}}
+
+        <div class="profile-field-large">
+          <div class="field-label">Member Since</div>
+          <div class="field-value">
+            {{.User.CreatedAt.Format "January 2, 2006"}}
+          </div>
+        </div>
+
+        <div class="profile-field-large">
+          <div class="field-label">Role</div>
+          <div class="field-value">
+            {{if eq .User.Role "admin"}}Administrator{{end}} {{if eq .User.Role
+            "moderator"}}Moderator{{end}} {{if eq .User.Role "user"}}User{{end}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{if .IsOwnProfile}}
+    <div class="profile-section-box">
+      <div class="section-title">Account Actions</div>
+      <div class="profile-actions">
+        <a href="/my-posts" class="action-button-large">
+          <img
+            src="/static/icons/icon3.ico"
+            alt="Posts"
+            width="32"
+            height="32"
+          />
+          <span>View My Posts</span>
+        </a>
+        <a href="/activity" class="action-button-large">
+          <img
+            src="/static/icons/Desktop.ico"
+            alt="Activity"
+            width="32"
+            height="32"
+          />
+          <span>My Activity</span>
+        </a>
+        {{if eq .User.Role "admin"}}
+        <a
+          href="/admin"
+          class="action-button-large"
+          style="background: #ff6b6b"
+        >
+          <img
+            src="/static/icons/icon9.ico"
+            alt="Admin"
+            width="32"
+            height="32"
+          />
+          <span>Admin Panel</span>
+        </a>
+        {{end}} {{if eq .User.Role "user"}}
+        <form action="/request-moderator" method="post" style="display: inline">
+          <button type="submit" class="action-button-large">
+            <img
+              src="/static/icons/Help 3D.ico"
+              alt="Request"
+              width="32"
+              height="32"
+            />
+            <span>Request Moderator Role</span>
+          </button>
+        </form>
+        {{end}}
+      </div>
+    </div>
+    {{end}}
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/profile.css" />
+{{end}}

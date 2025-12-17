@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSL Certificate Error - Forum</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .error-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .error-icon {
+            font-size: 4rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+        
+        .error-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .error-message {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        
+        .ssl-info {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 5px;
+        }
+        
+        .ssl-info h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+        
+        .ssl-info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .ssl-info li {
+            margin: 8px 0;
+            color: #34495e;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #7f8c8d;
+            transform: translateY(-2px);
+        }
+        
+        .security-notice {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        
+        .security-notice strong {
+            color: #d63031;
+        }
+        
+        @media (max-width: 768px) {
+            .error-container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .error-title {
+                font-size: 1.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">🔒</div>
+        <h1 class="error-title">SSL Certificate Error</h1>
+        <p class="error-message">
+            Your browser cannot verify the SSL certificate for this website. 
+            This is common for development environments or self-signed certificates.
+        </p>
+        
+        <div class="ssl-info">
+            <h3>What does this mean?</h3>
+            <ul>
+                <li><strong>Development Environment:</strong> This site uses a self-signed certificate for testing</li>
+                <li><strong>Security Warning:</strong> Your browser cannot verify the certificate's authenticity</li>
+                <li><strong>Safe to Proceed:</strong> If you trust this development server, you can continue</li>
+            </ul>
+        </div>
+        
+        <div class="security-notice">
+            <strong>⚠️ Security Notice:</strong> Only proceed if you trust this server. 
+            Never ignore SSL warnings for unknown or suspicious websites.
+        </div>
+        
+        <div class="action-buttons">
+            <a href="javascript:history.back()" class="btn btn-secondary">Go Back</a>
+            <a href="javascript:void(0)" onclick="proceedAnyway()" class="btn btn-primary">Proceed Anyway</a>
+        </div>
+        
+        <div class="ssl-info" style="margin-top: 30px;">
+            <h3>How to proceed safely:</h3>
+            <ul>
+                <li><strong>Chrome/Edge:</strong> Click "Advanced" → "Proceed to localhost (unsafe)"</li>
+                <li><strong>Firefox:</strong> Click "Advanced" → "Accept the Risk and Continue"</li>
+                <li><strong>Safari:</strong> Click "Show Details" → "Visit this website"</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        function proceedAnyway() {
+            window.location.reload();
+        }
+        
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            document.querySelector('.ssl-info').innerHTML += 
+                '<p style="color: #27ae60; font-weight: bold;">✅ Development server detected - safe to proceed</p>';
+        }
+    </script>
+</body>
+</html>

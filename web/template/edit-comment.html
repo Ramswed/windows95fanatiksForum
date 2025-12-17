@@ -1,0 +1,62 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Edit Comment - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="myposts-header">
+      <img
+        src="/static/icons/icon2.ico"
+        alt="Edit Comment"
+        width="48"
+        height="48"
+      />
+      <div>
+        <h1 class="myposts-main-title">Edit Comment</h1>
+        <p class="myposts-subtitle">Update your comment content</p>
+      </div>
+    </div>
+
+    <div class="create-post-section-box">
+      <form
+        action="/edit-comment?id={{.Comment.ID}}"
+        method="post"
+        class="create-post-form"
+      >
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="content" class="form-label">Comment Content</label>
+            <textarea
+              id="content"
+              name="content"
+              rows="6"
+              class="form-textarea"
+              maxlength="5000"
+              required
+            >{{.Comment.Content}}</textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn-large">
+            <img
+              src="/static/icons/icon1.ico"
+              alt="Update"
+              width="20"
+              height="20"
+            />
+            <span>Update Comment</span>
+          </button>
+          <a href="/" class="submit-btn-large" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; margin-left: 10px;">
+            <span>Cancel</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/my-posts.css" />
+{{end}}
+

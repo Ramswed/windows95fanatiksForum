@@ -1,0 +1,151 @@
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  margin-bottom: 20px;
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #d4d4d4, #a8a8a8);
+  border: 2px outset #c0c0c0;
+  box-shadow: 2px 2px 0 #404040, -2px -2px 0 #ffffff;
+}
+
+.profile-avatar img {
+  width: 64px;
+  height: 64px;
+}
+
+.profile-title-section {
+  flex: 1;
+}
+
+.profile-username {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 28px;
+  color: #000000;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+}
+
+.profile-subtitle {
+  margin: 0;
+  padding: 0;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  color: #404040;
+  font-weight: normal;
+}
+
+.profile-section-box {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+  margin-bottom: 20px;
+  padding: 15px;
+}
+
+.section-title {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  font-size: 14px;
+  color: #000080;
+  background: linear-gradient(to right, #d0d0d0, #f0f0f0);
+  border: 1px solid #808080;
+  border-left: 3px solid #000080;
+  padding: 6px 10px;
+  margin: -15px -15px 15px -15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.profile-info {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.profile-field-large {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #ffffff;
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+}
+
+.profile-field-large:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  color: #808080;
+  font-weight: bold;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.field-value {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 16px;
+  color: #000000;
+  font-weight: normal;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-button-large {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px outset #c0c0c0;
+  box-shadow: 2px 2px 0 #404040, -2px -2px 0 #ffffff;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #000000;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: url("/static/cursors/pointer.cur"), auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.1s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.action-button-large img {
+  flex-shrink: 0;
+}
+
+.action-button-large:hover {
+  background: linear-gradient(to bottom, #eeeeee, #d4d4d4);
+}
+
+.action-button-large:active {
+  background: linear-gradient(to bottom, #c8c8c8, #a8a8a8);
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+}

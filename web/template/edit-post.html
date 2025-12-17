@@ -1,0 +1,96 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Edit Post - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="myposts-header">
+      <img
+        src="/static/icons/icon2.ico"
+        alt="Edit Post"
+        width="48"
+        height="48"
+      />
+      <div>
+        <h1 class="myposts-main-title">Edit Post</h1>
+        <p class="myposts-subtitle">Update your post content</p>
+      </div>
+    </div>
+
+    <div class="create-post-section-box">
+      <form
+        action="/edit-post?id={{.Post.ID}}"
+        method="post"
+        class="create-post-form"
+      >
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="title" class="form-label">Post Title</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              class="form-input"
+              value="{{.Post.Title}}"
+              maxlength="200"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="content" class="form-label">Post Content</label>
+            <textarea
+              id="content"
+              name="content"
+              rows="6"
+              class="form-textarea"
+              maxlength="10000"
+              required
+            >{{.Post.Content}}</textarea>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-large">
+            <label class="form-label">Select Topics</label>
+            <div class="topics-selection-box">
+              {{range .Topics}}
+              <label class="topic-checkbox-large">
+                <input
+                  type="checkbox"
+                  name="topic_{{.ID}}"
+                  class="checkbox-input"
+                  {{$topicID := .ID}}{{range $.Post.Topics}}{{if eq .ID $topicID}}checked{{end}}{{end}}
+                />
+                <span class="checkbox-label">{{.Name}}</span>
+              </label>
+              {{end}}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn-large">
+            <img
+              src="/static/icons/icon1.ico"
+              alt="Update"
+              width="20"
+              height="20"
+            />
+            <span>Update Post</span>
+          </button>
+          <a href="/my-posts" class="submit-btn-large" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; margin-left: 10px;">
+            <span>Cancel</span>
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/my-posts.css" />
+{{end}}
+

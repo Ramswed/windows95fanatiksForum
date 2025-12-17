@@ -1,0 +1,54 @@
+# Binaries
+forum
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+cookies.txt
+new_cookies.txt
+*.tmp
+*.temp
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+
+# Test coverage
+coverage.out
+coverage.html
+
+# Go workspace file
+go.work
+
+# Environment variables
+.env
+
+# SSL certificate requests (can be regenerated)
+ssl/*.csr
+ssl/*.pem
+ssl/*.key
+ssl/fullchain.pem
+ssl/ca-bundle.pem

@@ -1,0 +1,181 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/static/icons/iconsmile.ico" />
+    <link rel="stylesheet" href="/static/css/index.css" />
+    <script src="/static/window.js"></script>
+    <script src="/static/layout.js"></script>
+    <script src="/static/lightbox.js"></script>
+    <title>Forum</title>
+  </head>
+  <body>
+    <div class="main-content">
+      <ul class="navbar">
+        <li>
+          <a href="/" class="nav-link-with-icon">
+            <img src="/static/icons/icon10.ico" alt="Home" width="24" height="24" />
+            <span>Home</span>
+          </a>
+        </li>
+        {{if .User}}
+        <li>
+          <a href="/my-posts" class="nav-link-with-icon">
+            <img src="/static/icons/icon3.ico" alt="My Posts" width="24" height="24" />
+            <span>My posts</span>
+          </a>
+        </li>
+        {{end}}
+        <li>
+          <a href="/topics" class="nav-link-with-icon">
+            <img src="/static/icons/icon5.ico" alt="Topics" width="24" height="24" />
+            <span>Topics</span>
+          </a>
+        </li>
+        {{if .User}}
+        <li>
+          <a href="/profile/" class="nav-link-with-icon">
+            <img src="/static/icons/icon6.ico" alt="My Profile" width="24" height="24" />
+            <span>My profile</span>
+          </a>
+        </li>
+        {{end}}
+      </ul>
+      <div class="content-area">{{template "content" .Data}}</div>
+    </div>
+
+    <div class="status-bar">
+      <button class="start-button" onclick="toggleStartMenu()">
+        <img src="/static/icons/icon9.ico" alt="icon9" width="24" height="24" />
+        Start
+      </button>
+      <div class="welcome-tab">{{if .User}} Hello {{.User.Username}} {{else}} Click on start to log in. {{end}}</div>
+      <div style="margin-left: auto; display: flex; align-items: center">
+        <div
+          id="time"
+          style="
+            background: linear-gradient(to bottom, #f1f1f197, #c8c8c884);
+            border: 1.5px solid #404040b7;
+            padding: 3.5px 8px;
+            font-family: 'W95', 'MS Sans Serif', sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            color: #404040;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+          "
+        >
+          {{if .User}}
+          <a href="/notifications" style="display: inline-flex; align-items: center">
+            <img src="/static/icons/Fax.ico" alt="Notifications" width="16" height="16" />
+          </a>
+          {{end}}
+          <span id="time-text"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="start-menu" class="start-menu" style="display: none">
+      <div class="start-menu-container">
+        <div class="start-menu-side-title"><span class="start-menu-side-title-windows">Windows</span>95</div>
+        <div class="start-menu-body">
+          <ul class="start-menu-list">
+            <li class="start-menu-item">
+              <a href="/" class="start-menu-button">
+                <img src="/static/icons/icon10.ico" alt="Home" width="24" height="24" />
+                <span><span style="text-decoration: underline">H</span>ome</span>
+              </a>
+            </li>
+            <li class="start-menu-item">
+              <a href="/topics" class="start-menu-button">
+                <img src="/static/icons/icon5.ico" alt="Topics" width="24" height="24" />
+                <span><span style="text-decoration: underline">T</span>opics</span>
+              </a>
+            </li>
+            {{if .User}}
+            <li class="start-menu-item">
+              <a href="/my-posts" class="start-menu-button">
+                <img src="/static/icons/Desktop.ico" alt="My Posts" width="24" height="24" />
+                <span><span style="text-decoration: underline">M</span>y posts</span>
+              </a>
+            </li>
+            {{if eq .User.Role "admin"}}
+            <li class="start-menu-item">
+              <a href="/admin" class="start-menu-button">
+                <img src="/static/icons/icon9.ico" alt="Admin" width="24" height="24" />
+                <span><span style="text-decoration: underline">A</span>dmin Panel</span>
+              </a>
+            </li>
+            {{end}}
+            <li class="start-menu-item">
+              <a href="/profile/" class="start-menu-button">
+                <img src="/static/icons/icon6.ico" alt="My Profile" width="24" height="24" />
+                <span><span style="text-decoration: underline">M</span>y profile</span>
+              </a>
+            </li>
+            {{end}}
+            <li class="start-menu-separator"></li>
+            {{if .User}}
+            <li class="start-menu-item">
+              <button onclick="toggleLogoutPopup()" class="start-menu-button logout-trigger">
+                <img src="/static/icons/logout.ico" alt="Logout" width="24" height="24" />
+                <span><span style="text-decoration: underline">L</span>ogout</span>
+              </button>
+            </li>
+            {{else}}
+            <li class="start-menu-item">
+              <a href="/login/" class="start-menu-button">
+                <img src="/static/icons/Dark Agent.ico" alt="Login" width="24" height="24" />
+                <span><span style="text-decoration: underline">L</span>ogin</span>
+              </a>
+            </li>
+            <li class="start-menu-item">
+              <a href="/register" class="start-menu-button">
+                <img src="/static/icons/Diskette.ico" alt="Register" width="24" height="24" />
+                <span><span style="text-decoration: underline">R</span>egister</span>
+              </a>
+            </li>
+            {{end}}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="logout-popup-overlay" class="logout-popup-overlay" style="display: none"></div>
+    <div id="logout-popup" class="logout-popup" style="display: none">
+      <div class="logout-popup-content">
+        {{if .User}}
+        <div class="logout-popup-header">
+          <span>Shut Down Windows</span>
+        </div>
+        <div class="logout-popup-body">
+          <p>Are you sure you want to log out?</p>
+          <div class="logout-popup-buttons">
+            <form action="/logout" method="post" style="display: inline">
+              <button type="submit" class="logout-popup-btn logout-btn">Yes, Logout</button>
+            </form>
+            <button onclick="toggleLogoutPopup()" class="logout-popup-btn cancel-btn">Cancel</button>
+          </div>
+        </div>
+        {{else}}
+        <div class="logout-popup-header">
+          <span>Welcome to Forum</span>
+        </div>
+        <div class="logout-popup-body">
+          <p>Please log in or register to continue</p>
+          <div class="logout-popup-buttons">
+            <a href="/login" class="logout-popup-btn login-btn"> Login </a>
+            <a href="/register" class="logout-popup-btn register-btn"> Register </a>
+            <button onclick="toggleLogoutPopup()" class="logout-popup-btn cancel-btn">Cancel</button>
+          </div>
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </body>
+</html>
+{{end}}

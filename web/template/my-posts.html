@@ -1,0 +1,319 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>My Posts - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="myposts-header">
+      <img
+        src="/static/icons/icon3.ico"
+        alt="My Posts"
+        width="48"
+        height="48"
+      />
+      <div>
+        <h1 class="myposts-main-title">My Posts</h1>
+        <p class="myposts-subtitle">Create and manage your posts</p>
+      </div>
+    </div>
+
+    <div class="create-post-section-box">
+      <div class="section-title">Create New Post</div>
+      {{if .Error}}
+      <div
+        id="error-notification"
+        class="w95-notification-overlay"
+        style="display: block"
+      >
+        <div class="w95-notification">
+          <div class="w95-notification-header">
+            <img
+              src="/static/icons/Fax.ico"
+              alt="Error"
+              width="18"
+              height="18"
+              style="filter: brightness(1.2)"
+            />
+            <span>Error</span>
+          </div>
+          <div class="w95-notification-body">
+            <p style="font-weight: bold; margin-bottom: 12px">{{.Error}}</p>
+            <p style="font-size: 11px; color: #404040; margin: 0">
+              Please select at least one topic to continue.
+            </p>
+            <div class="w95-notification-buttons">
+              <button
+                id="error-notification-ok-btn"
+                class="w95-notification-btn"
+                type="button"
+                onclick="closeErrorNotification(); return false;"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {{end}}
+      <script>
+        // Simple function to close error notification - defined early
+        window.closeErrorNotification = function () {
+          const el = document.getElementById("error-notification");
+          if (el) {
+            // Use setProperty with important to override CSS !important
+            el.style.setProperty("display", "none", "important");
+          }
+          return false;
+        };
+      </script>
+      <form
+        action="/create-post"
+        method="post"
+        enctype="multipart/form-data"
+        class="create-post-form"
+      >
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="title" class="form-label">Post Title</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              class="form-input"
+              maxlength="200"
+              value="{{.SavedTitle}}"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="content" class="form-label">Post Content</label>
+            <textarea
+              id="content"
+              name="content"
+              rows="6"
+              class="form-textarea"
+              maxlength="10000"
+              required
+            >
+{{.SavedContent}}</textarea
+            >
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-large">
+            <label for="image" class="form-label">Post Image (optional)</label>
+            <div class="file-input-wrapper">
+              <input
+                type="file"
+                id="image"
+                name="image"
+                accept="image/jpeg,image/jpg,image/png,image/gif"
+                class="form-file-input-hidden"
+                onchange="updateFileName(this)"
+              />
+              <button
+                type="button"
+                class="w95-file-button"
+                onclick="document.getElementById('image').click()"
+              >
+                Choisir un fichier
+              </button>
+              <span class="file-name-display" id="file-name-display"
+                >Aucun fichier choisi</span
+              >
+            </div>
+            <div class="file-info">
+              Maximum file size: 20MB. Supported formats: JPEG, PNG, GIF
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group-large">
+            <label class="form-label">Select Topics</label>
+            <div class="topics-selection-box">
+              {{range .Topics}}
+              <label class="topic-checkbox-large">
+                <input
+                  type="checkbox"
+                  name="topic_{{.ID}}"
+                  class="checkbox-input"
+                  {{if
+                  $.SelectedTopicIDs}}{{if
+                  index
+                  $.SelectedTopicIDs
+                  .ID}}checked{{end}}{{end}}
+                />
+                <span class="checkbox-label">{{.Name}}</span>
+              </label>
+              {{end}}
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn-large">
+            <img
+              src="/static/icons/icon1.ico"
+              alt="Create"
+              width="20"
+              height="20"
+            />
+            <span>Create Post</span>
+          </button>
+        </div>
+      </form>
+    </div>
+    <div class="myposts-list-box">
+      <div class="section-title">Your Posts</div>
+      {{if .Posts}}
+      <div class="myposts-list">
+        {{range .Posts}}
+        <div class="mypost-card">
+          <div class="mypost-title-bar">
+            <img
+              src="/static/icons/icon2.ico"
+              alt="Post"
+              width="20"
+              height="20"
+            />
+            <h3 class="mypost-title">{{.Title}}</h3>
+            <span class="mypost-date">{{.CreatedAt.Format "Jan 2, 2006"}}</span>
+          </div>
+
+          {{if .Topics}}
+          <div class="mypost-topics-box">
+            <span class="topics-label-small">Categories:</span>
+            {{range .Topics}}
+            <span class="topic-tag-small">{{.Name}}</span>
+            {{end}}
+          </div>
+          {{end}}
+
+          <div class="mypost-content-box">
+            <p class="mypost-content">{{.Content}}</p>
+            {{if .ImagePath}}
+            <div class="mypost-image-container">
+              <img src="{{.ImagePath}}" alt="Post image" class="mypost-image" />
+            </div>
+            {{end}}
+          </div>
+
+          <div class="mypost-footer">
+            <div class="mypost-reactions">
+              <div class="reaction-count-box-small">
+                <span class="reaction-label-small">Likes:</span>
+                <span class="reaction-value-small positive">{{.Likes}}</span>
+              </div>
+              <div class="reaction-count-box-small">
+                <span class="reaction-label-small">Dislikes:</span>
+                <span class="reaction-value-small negative">{{.Dislikes}}</span>
+              </div>
+            </div>
+            <a
+              href="/edit-post?id={{.ID}}"
+              class="mypost-delete-btn"
+              style="
+                background: #4caf50;
+                color: white;
+                text-decoration: none;
+                display: inline-block;
+                margin-right: 10px;
+              "
+              >Edit</a
+            >
+            <form action="/delete-post" method="post" style="display: inline">
+              <input type="hidden" name="post_id" value="{{.ID}}" />
+              <button
+                type="submit"
+                class="mypost-delete-btn"
+                onclick="return confirm('Are you sure you want to delete this post?')"
+              >
+                Delete Post
+              </button>
+            </form>
+          </div>
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <div class="no-posts-section">
+        <img
+          src="/static/icons/Cross.ico"
+          alt="No posts"
+          width="64"
+          height="64"
+        />
+        <p>You haven't created any posts yet.</p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/my-posts.css" />
+<link rel="stylesheet" href="/static/css/image-styles.css" />
+<script>
+  function closeNotification(event) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    const notification = document.getElementById("error-notification");
+    if (notification) {
+      notification.style.display = "none";
+    }
+    return false;
+  }
+
+  function updateFileName(input) {
+    const fileNameDisplay = document.getElementById("file-name-display");
+    if (input.files && input.files.length > 0) {
+      fileNameDisplay.textContent = input.files[0].name;
+    } else {
+      fileNameDisplay.textContent = "Aucun fichier choisi";
+    }
+  }
+
+  // Close notification when clicking outside
+  (function () {
+    function setupNotification() {
+      const notification = document.getElementById("error-notification");
+      if (notification) {
+        // Close when clicking on overlay background
+        notification.addEventListener("click", function (e) {
+          if (e.target === notification) {
+            closeErrorNotification();
+          }
+        });
+
+        // Backup event listener for OK button (in case onclick doesn't work)
+        const okButton = document.getElementById("error-notification-ok-btn");
+        if (okButton) {
+          okButton.addEventListener(
+            "click",
+            function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              closeErrorNotification();
+            },
+            true
+          );
+        }
+      }
+    }
+
+    // Setup when DOM is ready
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setupNotification);
+    } else {
+      setupNotification();
+    }
+  })();
+</script>
+{{end}}

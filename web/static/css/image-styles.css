@@ -1,0 +1,241 @@
+.form-file-input {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #c0c0c0;
+  background-color: #ffffff;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+.form-file-input:focus {
+  outline: none;
+  border-color: #000080;
+}
+
+.file-info {
+  font-size: 10px;
+  color: #808080;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.file-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-file-input-hidden {
+  position: absolute;
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.w95-file-button {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px outset #c0c0c0;
+  border-top-color: #ffffff;
+  border-left-color: #ffffff;
+  border-right-color: #808080;
+  border-bottom-color: #808080;
+  padding: 6px 16px;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: url("/static/cursors/pointer.cur"), auto;
+  color: #000000;
+  box-shadow: 1px 1px 0 #ffffff, -1px -1px 0 #404040;
+  transition: all 0.1s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.w95-file-button:hover {
+  background: linear-gradient(to bottom, #eeeeee, #d4d4d4);
+  box-shadow: 2px 2px 0 #ffffff, -2px -2px 0 #404040;
+}
+
+.w95-file-button:active {
+  background: linear-gradient(to bottom, #c8c8c8, #a8a8a8);
+  border: 2px inset #c0c0c0;
+  border-top-color: #808080;
+  border-left-color: #808080;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #ffffff;
+  transform: translate(1px, 1px);
+}
+
+.file-name-display {
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  color: #000000;
+  padding: 6px 10px;
+  background: #ffffff;
+  border: 2px inset #c0c0c0;
+  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #d4d4d4;
+  flex: 1;
+  min-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-image-container {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.post-image {
+  max-width: 100%;
+  max-height: 400px;
+  border: 2px solid #c0c0c0;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  background-color: #ffffff;
+  padding: 4px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.post-image:hover {
+  border-color: #000080;
+  transform: scale(1.02);
+}
+
+.mypost-image-container {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.mypost-image {
+  max-width: 100%;
+  max-height: 200px;
+  border: 1px solid #c0c0c0;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  background-color: #ffffff;
+  padding: 2px;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.mypost-image:hover {
+  border-color: #000080;
+  transform: scale(1.02);
+}
+
+.image-lightbox-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.image-lightbox-overlay.active {
+  display: flex;
+}
+
+.image-lightbox-container {
+  position: relative;
+  max-width: 95%;
+  max-height: 95%;
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px outset #c0c0c0;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.image-lightbox-header {
+  background: linear-gradient(to bottom, #008080, #004040);
+  color: #ffffff;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 2px solid #000000;
+}
+
+.image-lightbox-title {
+  flex: 1;
+  text-align: center;
+}
+
+.image-lightbox-close {
+  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+  border: 2px outset #c0c0c0;
+  color: #000000;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-family: "W95", "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  min-width: 30px;
+  text-align: center;
+}
+
+.image-lightbox-close:active {
+  border: 2px inset #c0c0c0;
+}
+
+.image-lightbox-close:hover {
+  background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+}
+
+.image-lightbox-content {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  max-height: calc(95vh - 60px);
+}
+
+.image-lightbox-img {
+  max-width: 100%;
+  max-height: calc(95vh - 100px);
+  border: 2px inset #c0c0c0;
+  background-color: #ffffff;
+  padding: 4px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .post-image {
+    max-height: 250px;
+  }
+
+  .mypost-image {
+    max-height: 150px;
+  }
+
+  .image-lightbox-container {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .image-lightbox-content {
+    padding: 10px;
+  }
+
+  .image-lightbox-img {
+    max-height: calc(100vh - 80px);
+  }
+}

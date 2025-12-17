@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  forum:
+    build: .
+    container_name: forum-app
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_PATH=/app/forum.db
+    volumes:
+      - forum_data:/app/data
+      - ./internal/database/forum.db:/app/forum.db
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:8080/",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - forum-network
+
+  # Nginx reverse proxy with HTTPS support
+  nginx:
+    image: nginx:alpine
+    container_name: forum-nginx
+    ports:
+      - "80:80" # HTTP (redirects to HTTPS)
+      - "443:443" # HTTPS
+      - "8080:8080" # Development HTTP
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+      - ./web/static:/etc/nginx/html/static:ro
+    depends_on:
+      - forum
+    restart: unless-stopped
+    networks:
+      - forum-network
+    profiles:
+      - production
+      - https
+
+volumes:
+  forum_data:
+    driver: local
+
+networks:
+  forum-network:
+    driver: bridge

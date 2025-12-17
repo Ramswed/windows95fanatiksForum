@@ -1,0 +1,183 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Admin Panel - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="myposts-header">
+      <img
+        src="/static/icons/icon9.ico"
+        alt="Admin Panel"
+        width="48"
+        height="48"
+      />
+      <div>
+        <h1 class="myposts-main-title">Admin Panel</h1>
+        <p class="myposts-subtitle">Manage users, requests, reports, and topics</p>
+      </div>
+    </div>
+
+    <div class="create-post-section-box" style="margin-bottom: 30px;">
+      <div class="section-title">Moderator Requests</div>
+      {{if .Requests}}
+      <div style="max-height: 300px; overflow-y: auto;">
+        {{range .Requests}}
+        <div class="mypost-card" style="margin-bottom: 15px;">
+          <div class="mypost-title-bar">
+            <h3 class="mypost-title">{{.User.Username}}</h3>
+            <span class="mypost-date">{{.CreatedAt.Format "Jan 2, 2006"}}</span>
+            <span style="background: {{if eq .Status "pending"}}#ffa500{{else if eq .Status "approved"}}#4CAF50{{else}}#f44336{{end}}; color: white; padding: 4px 8px; border-radius: 3px; font-size: 11px; margin-left: 10px;">{{.Status}}</span>
+          </div>
+          {{if ne .Status "pending"}}
+          <div class="mypost-content-box">
+            <p><strong>Admin Response:</strong> {{.AdminResponse}}</p>
+            <p><small>Processed: {{.ProcessedAt.Format "Jan 2, 2006 at 3:04 PM"}}</small></p>
+          </div>
+          {{end}}
+          {{if eq .Status "pending"}}
+          <div class="mypost-footer">
+            <form action="/process-moderator-request" method="post" style="display: inline;">
+              <input type="hidden" name="request_id" value="{{.ID}}" />
+              <input type="hidden" name="status" value="approved" />
+              <textarea name="response" placeholder="Response (optional)" rows="2" style="width: 100%; margin-bottom: 10px; padding: 8px; border: 2px inset #c0c0c0; font-family: 'W95', 'MS Sans Serif', sans-serif; font-size: 12px;"></textarea>
+              <button type="submit" class="mypost-delete-btn" style="background: #4CAF50; color: white; margin-right: 10px;">Approve</button>
+            </form>
+            <form action="/process-moderator-request" method="post" style="display: inline;">
+              <input type="hidden" name="request_id" value="{{.ID}}" />
+              <input type="hidden" name="status" value="rejected" />
+              <textarea name="response" placeholder="Response (optional)" rows="2" style="width: 100%; margin-bottom: 10px; padding: 8px; border: 2px inset #c0c0c0; font-family: 'W95', 'MS Sans Serif', sans-serif; font-size: 12px;"></textarea>
+              <button type="submit" class="mypost-delete-btn" style="background: #f44336; color: white;">Reject</button>
+            </form>
+          </div>
+          {{end}}
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <p style="padding: 20px; text-align: center; color: #666;">No moderator requests</p>
+      {{end}}
+    </div>
+
+    <div class="create-post-section-box" style="margin-bottom: 30px;">
+      <div class="section-title">Reports from Moderators</div>
+      {{if .Reports}}
+      <div style="max-height: 400px; overflow-y: auto;">
+        {{range .Reports}}
+        <div class="mypost-card" style="margin-bottom: 15px;">
+          <div class="mypost-title-bar">
+            <h3 class="mypost-title">Report by {{.Reporter.Username}}</h3>
+            <span class="mypost-date">{{.CreatedAt.Format "Jan 2, 2006"}}</span>
+            <span style="background: {{if eq .Status "pending"}}#ffa500{{else if eq .Status "resolved"}}#4CAF50{{else}}#2196F3{{end}}; color: white; padding: 4px 8px; border-radius: 3px; font-size: 11px; margin-left: 10px;">{{.Status}}</span>
+          </div>
+          <div class="mypost-content-box">
+            <p><strong>Entity Type:</strong> {{.EntityType}}</p>
+            <p><strong>Entity ID:</strong> {{.EntityID}}</p>
+            <p><strong>Reason:</strong> {{.Reason}}</p>
+            <p><strong>Description:</strong> {{.Description}}</p>
+            {{if ne .Status "pending"}}
+            <p><strong>Admin Response:</strong> {{.AdminResponse}}</p>
+            <p><small>Processed: {{.ProcessedAt.Format "Jan 2, 2006 at 3:04 PM"}}</small></p>
+            {{end}}
+          </div>
+          {{if eq .Status "pending"}}
+          <div class="mypost-footer">
+            <form action="/respond-report" method="post" style="display: inline;">
+              <input type="hidden" name="report_id" value="{{.ID}}" />
+              <input type="hidden" name="status" value="reviewed" />
+              <textarea name="response" placeholder="Response (optional)" rows="2" style="width: 100%; margin-bottom: 10px; padding: 8px; border: 2px inset #c0c0c0; font-family: 'W95', 'MS Sans Serif', sans-serif; font-size: 12px;"></textarea>
+              <button type="submit" class="mypost-delete-btn" style="background: #2196F3; color: white; margin-right: 10px;">Mark as Reviewed</button>
+            </form>
+            <form action="/respond-report" method="post" style="display: inline;">
+              <input type="hidden" name="report_id" value="{{.ID}}" />
+              <input type="hidden" name="status" value="resolved" />
+              <textarea name="response" placeholder="Response (optional)" rows="2" style="width: 100%; margin-bottom: 10px; padding: 8px; border: 2px inset #c0c0c0; font-family: 'W95', 'MS Sans Serif', sans-serif; font-size: 12px;"></textarea>
+              <button type="submit" class="mypost-delete-btn" style="background: #4CAF50; color: white;">Mark as Resolved</button>
+            </form>
+          </div>
+          {{end}}
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <p style="padding: 20px; text-align: center; color: #666;">No reports</p>
+      {{end}}
+    </div>
+
+    <div class="create-post-section-box" style="margin-bottom: 30px;">
+      <div class="section-title">Users Management</div>
+      {{if .Users}}
+      <div style="max-height: 400px; overflow-y: auto;">
+        <table style="width: 100%; border-collapse: collapse; font-family: 'W95', 'MS Sans Serif', sans-serif; font-size: 12px;">
+          <thead>
+            <tr style="background: linear-gradient(to bottom, #e5e5e5, #c8c8c8); border: 2px inset #c0c0c0;">
+              <th style="padding: 8px; text-align: left; border: 1px solid #808080;">Username</th>
+              <th style="padding: 8px; text-align: left; border: 1px solid #808080;">Role</th>
+              <th style="padding: 8px; text-align: left; border: 1px solid #808080;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .Users}}
+            <tr style="border: 1px solid #808080;">
+              <td style="padding: 8px; border: 1px solid #808080;">{{.Username}}</td>
+              <td style="padding: 8px; border: 1px solid #808080;">
+                {{if eq .Role "admin"}}👑 Admin{{end}}
+                {{if eq .Role "moderator"}}🛡️ Moderator{{end}}
+                {{if eq .Role "user"}}👤 User{{end}}
+              </td>
+              <td style="padding: 8px; border: 1px solid #808080;">
+                {{if and (eq .Role "user") (ne $.User.ID .ID)}}
+                <form action="/promote-moderator" method="post" style="display: inline;">
+                  <input type="hidden" name="user_id" value="{{.ID}}" />
+                  <button type="submit" class="mypost-delete-btn" style="background: #4CAF50; color: white; font-size: 11px; padding: 4px 8px;">Promote to Moderator</button>
+                </form>
+                {{end}}
+                {{if and (eq .Role "moderator") (ne $.User.ID .ID)}}
+                <form action="/demote-moderator" method="post" style="display: inline;">
+                  <input type="hidden" name="user_id" value="{{.ID}}" />
+                  <button type="submit" class="mypost-delete-btn" style="background: #f44336; color: white; font-size: 11px; padding: 4px 8px;">Demote to User</button>
+                </form>
+                {{end}}
+              </td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+      {{else}}
+      <p style="padding: 20px; text-align: center; color: #666;">No users</p>
+      {{end}}
+    </div>
+
+    <div class="create-post-section-box">
+      <div class="section-title">Topics Management</div>
+      {{if .Topics}}
+      <div style="max-height: 300px; overflow-y: auto;">
+        {{range .Topics}}
+        <div class="mypost-card" style="margin-bottom: 15px;">
+          <div class="mypost-title-bar">
+            <h3 class="mypost-title">{{.Name}}</h3>
+            <span class="mypost-date">{{.PostCount}} posts</span>
+          </div>
+          <div class="mypost-content-box">
+            <p>{{.Description}}</p>
+          </div>
+          <div class="mypost-footer">
+            <form action="/delete-topic-admin" method="post" style="display: inline;">
+              <input type="hidden" name="topic_id" value="{{.ID}}" />
+              <button type="submit" class="mypost-delete-btn" onclick="return confirm('Are you sure you want to delete this topic? All posts in this topic will be unlinked.')">Delete Topic</button>
+            </form>
+          </div>
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <p style="padding: 20px; text-align: center; color: #666;">No topics</p>
+      {{end}}
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/my-posts.css" />
+{{end}}
+

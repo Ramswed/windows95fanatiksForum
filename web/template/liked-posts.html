@@ -1,0 +1,159 @@
+{{define "content"}}
+<div class="window">
+  <div class="window-title">
+    <span>Liked Posts - Forum</span>
+    <button class="window-close" onclick="closeWindow()">X</button>
+  </div>
+  <div class="window-content">
+    <div class="myposts-header">
+      <img
+        src="/static/icons/icon4.ico"
+        alt="Liked Posts"
+        width="48"
+        height="48"
+      />
+      <div>
+        <h1 class="myposts-main-title">Liked Posts</h1>
+        <p class="myposts-subtitle">Posts you have liked</p>
+      </div>
+    </div>
+
+    <div class="myposts-list-box">
+      <div class="section-title">Your Liked Posts</div>
+      {{if .Posts}}
+      <div class="myposts-list">
+        {{range .Posts}}
+        <div class="mypost-card">
+          <div class="mypost-title-bar">
+            <img
+              src="/static/icons/icon2.ico"
+              alt="Post"
+              width="20"
+              height="20"
+            />
+            <h3 class="mypost-title">{{.Title}}</h3>
+            <span class="mypost-date">{{.CreatedAt.Format "Jan 2, 2006"}}</span>
+          </div>
+
+          <div class="mypost-author-box">
+            <span class="topics-label-small">Author:</span>
+            <span class="topic-tag-small">{{.Author.Username}}</span>
+          </div>
+
+          {{if .Topics}}
+          <div class="mypost-topics-box">
+            <span class="topics-label-small">Categories:</span>
+            {{range .Topics}}
+            <a href="/topic/{{.ID}}" class="topic-tag-small">{{.Name}}</a>
+            {{end}}
+          </div>
+          {{end}}
+
+          <div class="mypost-content-box">
+            <p class="mypost-content">{{.Content}}</p>
+            {{if .ImagePath}}
+            <div class="mypost-image-container">
+              <img src="{{.ImagePath}}" alt="Post image" class="mypost-image" />
+            </div>
+            {{end}}
+          </div>
+
+          <div class="mypost-footer">
+            <div class="mypost-reactions">
+              <div class="reaction-count-box-small">
+                <span class="reaction-label-small">Likes:</span>
+                <span class="reaction-value-small positive">{{.Likes}}</span>
+              </div>
+              <div class="reaction-count-box-small">
+                <span class="reaction-label-small">Dislikes:</span>
+                <span class="reaction-value-small negative">{{.Dislikes}}</span>
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                flex-wrap: wrap;
+              "
+            >
+              {{if $.User}}
+              <form action="/like-post" method="post" style="display: inline">
+                <input type="hidden" name="post_id" value="{{.ID}}" />
+                <button
+                  type="submit"
+                  class="action-btn-like"
+                  style="font-size: 12px; padding: 4px 8px"
+                >
+                  👍 Like
+                </button>
+              </form>
+              <form
+                action="/dislike-post"
+                method="post"
+                style="display: inline"
+              >
+                <input type="hidden" name="post_id" value="{{.ID}}" />
+                <button
+                  type="submit"
+                  class="action-btn-dislike"
+                  style="font-size: 12px; padding: 4px 8px"
+                >
+                  👎 Dislike
+                </button>
+              </form>
+              {{end}} {{if and .Topics (gt (len .Topics) 0)}}
+              <a
+                href="/topic/{{(index .Topics 0).ID}}#post-{{.ID}}"
+                style="
+                  display: inline-block;
+                  padding: 4px 8px;
+                  background: linear-gradient(to bottom, #e5e5e5, #c8c8c8);
+                  border: 2px inset #c0c0c0;
+                  text-decoration: none;
+                  color: #000080;
+                  font-family: 'W95', 'MS Sans Serif', sans-serif;
+                  font-size: 12px;
+                  font-weight: bold;
+                "
+                >View in Topic</a
+              >
+              {{end}}
+            </div>
+          </div>
+        </div>
+        {{end}}
+      </div>
+      {{else}}
+      <div class="no-posts-section">
+        <img
+          src="/static/icons/Cross.ico"
+          alt="No posts"
+          width="64"
+          height="64"
+        />
+        <p>You haven't liked any posts yet.</p>
+        <p style="margin-top: 10px; font-size: 14px; color: #666">
+          Start exploring posts and like the ones you find interesting!
+        </p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/static/css/my-posts.css" />
+<link rel="stylesheet" href="/static/css/image-styles.css" />
+<link rel="stylesheet" href="/static/css/home.css" />
+<style>
+  .mypost-author-box {
+    padding: 8px 15px;
+    background: #f5f5f5;
+    border-bottom: 1px dotted #808080;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+</style>
+{{end}}
